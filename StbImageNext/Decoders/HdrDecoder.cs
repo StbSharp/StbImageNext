@@ -178,9 +178,9 @@ namespace StbImageNext.Decoders
 			var hdr_data = new float[width * height * req_comp];
 			if (width < 8 || width >= 32768)
 			{
-				for (; j < height; ++j)
+				for (j = 0; j < height; ++j)
 				{
-					for (; i < width; ++i)
+					for (i = 0; i < width; ++i)
 					{
 						s.stbi__getn(rgbe, 0, 4);
 						stbi__hdr_convert(hdr_data.AsSpan(j * width * req_comp + i * req_comp), rgbe, req_comp);
